@@ -11,11 +11,12 @@ PyTorch-based tools and workflows.
 
 ## Base Requirements
 
-* Python >= 3.10
+* Python >= 3.11
 * pydantic
 * numpy
 * pyyaml
 * botorch >= 0.15
+* torch < 2.16
 * lume-base
 
 ## Install
@@ -284,6 +285,8 @@ print(output)
 The `TorchModule` class' dump method has the option to save as a scripted JIT model by passing `save_jit=True` when calling the dump method. This will save the model as a TorchScript model, which can be loaded and used without the need for the original model file.
 
 Note that saving as JIT through scripting has only been evaluated for NN models that don't depend on BoTorch modules.
+
+PyTorch 2.16 removed TorchScript (`torch.jit`), so LUME-torch currently requires `torch < 2.16`.
 
 
 ## Logging
