@@ -26,6 +26,9 @@ dependencies = [
     "numpy",
     "pyyaml",
     "botorch>=0.15",
+    # torch 2.16 removed torch.jit.script/load/save, which lume-torch uses for
+    # TorchScript serialization (base.py, models/torch_model.py).
+    "torch<2.16",
     "lume-base"
 ]
 dynamic = ["version"]
